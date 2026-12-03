@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+* `CipherCtxRef::cipher_update` with no output buffer, `Crypter::aad_update`, `encrypt_aead`, and `decrypt_aead` now return an error for non-AEAD ciphers instead of passing a null output pointer to `EVP_CipherUpdate`. BoringSSL and AWS-LC keep the previous behavior, because `EVP_CIPH_FLAG_AEAD_CIPHER` is not available from the handwritten bindings there.
+
 ## [v0.10.82] - 2026-11-01
 
 ### Fixed

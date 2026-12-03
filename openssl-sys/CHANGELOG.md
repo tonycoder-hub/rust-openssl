@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+* Added `EVP_CIPH_FLAG_AEAD_CIPHER` for OpenSSL and LibreSSL.
+
 ## [v0.9.118] - 2026-11-01
 
 ### Added

@@ -1782,4 +1782,33 @@ mod tests {
             None,
         );
     }
+
+    #[test]
+    #[cfg(not(any(boringssl, awslc)))]
+    fn non_aead_aad_update_errors() {
+        let key = [0u8; 16];
+        let iv = [0u8; 16];
+        let mut c = Crypter::new(Cipher::aes_128_cbc(), Mode::Encrypt, &key, Some(&iv)).unwrap();
+        assert!(c.aad_update(&[0u8; 64]).is_err());
+
+        let mut tag = [0u8; 16];
+        assert!(encrypt_aead(
+            Cipher::aes_128_cbc(),
+            &key,
+            Some(&iv),
+            &[0u8; 16],
+            &[0u8; 16],
+            &mut tag,
+        )
+        .is_err());
+        assert!(decrypt_aead(
+            Cipher::aes_128_cbc(),
+            &key,
+            Some(&iv),
+            &[0u8; 16],
+            &[0u8; 16],
+            &tag,
+        )
+        .is_err());
+    }
 }
